@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
+import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
 import './App.css';
 
 function App() {
   const [score, setScore] = useState(null);
   const [transactions, setTransactions] = useState([]);
+  const [history, setHistory] = useState([]);
 
   useEffect(() => {
     fetch('https://carbonkarma-backend.onrender.com/api/score')
@@ -11,6 +13,7 @@ function App() {
       .then(data => {
         setScore(data.score);
         setTransactions(data.transactions);
+        setHistory(data.history);
       })
       .catch(err => console.log("Error fetching data:", err));
   }, []);
@@ -39,6 +42,18 @@ function App() {
             </span>
           </div>
         ))}
+      </div>
+
+      <div className="history-card">
+        <h3>Last 7 Days Trend</h3>
+        <ResponsiveContainer width="100%" height={150}>
+          <LineChart data={history}>
+            <XAxis dataKey="day" stroke="#94a3b8" fontSize={12} />
+            <YAxis stroke="#94a3b8" fontSize={12} domain={[0, 100]} />
+            <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: 'none', color: '#fff' }} />
+            <Line type="monotone" dataKey="score" stroke="#4ade80" strokeWidth={3} dot={{ fill: '#4ade80' }} />
+          </LineChart>
+        </ResponsiveContainer>
       </div>
 
       <div className="reward-card">

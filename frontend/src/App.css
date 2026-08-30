@@ -116,3 +116,16 @@ body {
   display: inline-block;
   margin-top: 8px;
 }
+.history-card {
+  background: #1e293b;
+  border-radius: 16px;
+  padding: 20px;
+  width: 280px;
+  margin-bottom: 20px;
+}
+
+.history-card h3 {
+  color: #f1f5f9;
+  margin-top: 0;
+  font-size: 16px;
+}

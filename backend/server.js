@@ -10,6 +10,16 @@ const transactions = [
   { name: "Zomato Order", category: "Food Delivery", impact: -5 },
 ];
 
+const history = [
+  { day: "Mon", score: 72 },
+  { day: "Tue", score: 68 },
+  { day: "Wed", score: 80 },
+  { day: "Thu", score: 75 },
+  { day: "Fri", score: 85 },
+  { day: "Sat", score: 60 },
+  { day: "Sun", score: 90 },
+];
+
 function calculateScore(txns) {
   let score = 100;
   txns.forEach(t => score += t.impact);
@@ -18,7 +28,7 @@ function calculateScore(txns) {
 
 app.get('/api/score', (req, res) => {
   const score = calculateScore(transactions);
-  res.json({ score, transactions });
+  res.json({ score, transactions, history });
 });
 
 app.listen(5000, () => console.log('✅ Backend running on http://localhost:5000'));
