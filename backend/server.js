@@ -22,6 +22,22 @@ const history = [
   { day: "Sat", score: 60 },
   { day: "Sun", score: 90 },
 ];
+function calculateStreak(hist) {
+  let streak = 0;
+  for (let i = hist.length - 1; i >= 0; i--) {
+    if (hist[i].score >= 70) {
+      streak++;
+    } else {
+      break;
+    }
+  }
+  return streak;
+}
+
+function calculateWeeklyAverage(hist) {
+  const total = hist.reduce((sum, h) => sum + h.score, 0);
+  return Math.round(total / hist.length);
+}
 
 function calculateScore(txns) {
   let score = 100;
@@ -44,7 +60,9 @@ function getReward(score) {
 app.get('/api/score', (req, res) => {
   const score = calculateScore(transactions);
   const reward = getReward(score);
-  res.json({ score, transactions, history, reward });
+  const streak = calculateStreak(history);
+  const weeklyAverage = calculateWeeklyAverage(history);
+  res.json({ score, transactions, history, reward, streak, weeklyAverage });
 });
 
 app.listen(5000, () => console.log('✅ Backend running on http://localhost:5000'));

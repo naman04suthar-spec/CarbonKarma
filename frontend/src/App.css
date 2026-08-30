@@ -129,3 +129,29 @@ body {
   margin-top: 0;
   font-size: 16px;
 }
+.stats-row {
+  display: flex;
+  gap: 12px;
+  width: 280px;
+  margin-bottom: 20px;
+}
+
+.stat-box {
+  background: #1e293b;
+  border-radius: 14px;
+  padding: 16px;
+  flex: 1;
+  text-align: center;
+}
+
+.stat-box h2 {
+  color: #4ade80;
+  font-size: 24px;
+  margin: 0 0 4px 0;
+}
+
+.stat-box p {
+  color: #94a3b8;
+  font-size: 12px;
+  margin: 0;
+}

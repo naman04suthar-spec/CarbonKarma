@@ -6,6 +6,8 @@ function App() {
   const [score, setScore] = useState(null);
   const [transactions, setTransactions] = useState([]);
   const [reward, setReward] = useState(null);
+  const [streak, setStreak] = useState(0);
+  const [weeklyAverage, setWeeklyAverage] = useState(0);
   const [history, setHistory] = useState([]);
 
   useEffect(() => {
@@ -16,6 +18,8 @@ function App() {
         setTransactions(data.transactions);
         setHistory(data.history);
         setReward(data.reward);
+        setStreak(data.streak);
+        setWeeklyAverage(data.weeklyAverage);
       })
       .catch(err => console.log("Error fetching data:", err));
   }, []);
@@ -33,6 +37,17 @@ function App() {
         </div>
         <p className="score-label">Today's Karma Score</p>
       </div>
+
+      <div className="stats-row">
+  <div className="stat-box">
+    <h2>{streak}🔥</h2>
+    <p>Day Streak</p>
+  </div>
+  <div className="stat-box">
+    <h2>{weeklyAverage}</h2>
+    <p>Weekly Avg</p>
+  </div>
+</div>
 
       <div className="breakdown">
         <h3>Today's Breakdown</h3>
