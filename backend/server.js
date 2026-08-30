@@ -26,9 +26,22 @@ function calculateScore(txns) {
   return Math.max(0, Math.min(100, score));
 }
 
+function getReward(score) {
+  if (score >= 85) {
+    return { unlocked: true, shop: "EV Charging Station", discount: "15% off" };
+  } else if (score >= 70) {
+    return { unlocked: true, shop: "Green Juice Corner", discount: "10% off" };
+  } else if (score >= 50) {
+    return { unlocked: true, shop: "Metro Recharge", discount: "₹20 cashback" };
+  } else {
+    return { unlocked: false, message: "Score 50+ karo reward unlock karne ke liye!" };
+  }
+}
+
 app.get('/api/score', (req, res) => {
   const score = calculateScore(transactions);
-  res.json({ score, transactions, history });
+  const reward = getReward(score);
+  res.json({ score, transactions, history, reward });
 });
 
 app.listen(5000, () => console.log('✅ Backend running on http://localhost:5000'));

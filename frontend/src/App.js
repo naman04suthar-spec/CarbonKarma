@@ -5,6 +5,7 @@ import './App.css';
 function App() {
   const [score, setScore] = useState(null);
   const [transactions, setTransactions] = useState([]);
+  const [reward, setReward] = useState(null);
   const [history, setHistory] = useState([]);
 
   useEffect(() => {
@@ -14,6 +15,7 @@ function App() {
         setScore(data.score);
         setTransactions(data.transactions);
         setHistory(data.history);
+        setReward(data.reward);
       })
       .catch(err => console.log("Error fetching data:", err));
   }, []);
@@ -57,9 +59,18 @@ function App() {
       </div>
 
       <div className="reward-card">
-        <h3>🎁 Reward Unlocked</h3>
-        <div className="reward-badge">10% off at Green Juice Corner</div>
-      </div>
+  {reward && reward.unlocked ? (
+    <>
+      <h3>🎁 Reward Unlocked</h3>
+      <div className="reward-badge">{reward.discount} at {reward.shop}</div>
+    </>
+  ) : (
+    <>
+      <h3>🔒 Keep Going</h3>
+      <p style={{ color: '#94a3b8', fontSize: '14px' }}>{reward && reward.message}</p>
+    </>
+  )}
+</div>
     </div>
   );
 }
