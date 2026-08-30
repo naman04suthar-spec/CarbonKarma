@@ -5,9 +5,12 @@ app.use(cors());
 app.use(express.json());
 
 const transactions = [
-  { name: "Petrol Pump", category: "Fuel", impact: -15 },
-  { name: "Metro Recharge", category: "Public Transport", impact: 10 },
+  { name: "Indian Oil Petrol Pump", category: "Fuel", impact: -15 },
+  { name: "Delhi Metro Card Recharge", category: "Public Transport", impact: 10 },
   { name: "Zomato Order", category: "Food Delivery", impact: -5 },
+  { name: "BluSmart EV Cab", category: "Electric Vehicle", impact: 12 },
+  { name: "BSES Electricity Bill", category: "Electricity", impact: -8 },
+  { name: "Local Vegetable Market", category: "Local Shopping", impact: 5 },
 ];
 
 const history = [
