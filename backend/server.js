@@ -22,14 +22,34 @@ const history = [
   { day: "Sat", score: 60 },
   { day: "Sun", score: 90 },
 ];
+
+const rewardTiers = [
+  { shop: "Metro Recharge", discount: "₹20 cashback", min_score: 50 },
+  { shop: "Green Juice Corner", discount: "10% off", min_score: 70 },
+  { shop: "EV Charging Station", discount: "15% off", min_score: 85 },
+  { shop: "Organic Food Store", discount: "20% off", min_score: 95 },
+];
+
+function calculateScore(txns) {
+  let score = 100;
+  txns.forEach(t => score += t.impact);
+  return Math.max(0, Math.min(100, score));
+}
+
+function getReward(score) {
+  const unlocked = rewardTiers.filter(r => score >= r.min_score);
+  if (unlocked.length > 0) {
+    const best = unlocked[unlocked.length - 1];
+    return { unlocked: true, shop: best.shop, discount: best.discount };
+  }
+  return { unlocked: false, message: "Score 50+ karo reward unlock karne ke liye!" };
+}
+
 function calculateStreak(hist) {
   let streak = 0;
   for (let i = hist.length - 1; i >= 0; i--) {
-    if (hist[i].score >= 70) {
-      streak++;
-    } else {
-      break;
-    }
+    if (hist[i].score >= 70) streak++;
+    else break;
   }
   return streak;
 }
@@ -39,30 +59,18 @@ function calculateWeeklyAverage(hist) {
   return Math.round(total / hist.length);
 }
 
-function calculateScore(txns) {
-  let score = 100;
-  txns.forEach(t => score += t.impact);
-  return Math.max(0, Math.min(100, score));
-}
-
-function getReward(score) {
-  if (score >= 85) {
-    return { unlocked: true, shop: "EV Charging Station", discount: "15% off" };
-  } else if (score >= 70) {
-    return { unlocked: true, shop: "Green Juice Corner", discount: "10% off" };
-  } else if (score >= 50) {
-    return { unlocked: true, shop: "Metro Recharge", discount: "₹20 cashback" };
-  } else {
-    return { unlocked: false, message: "Score 50+ karo reward unlock karne ke liye!" };
-  }
-}
-
 app.get('/api/score', (req, res) => {
   const score = calculateScore(transactions);
   const reward = getReward(score);
   const streak = calculateStreak(history);
   const weeklyAverage = calculateWeeklyAverage(history);
-  res.json({ score, transactions, history, reward, streak, weeklyAverage });
+
+  const rewardsWithStatus = rewardTiers.map(r => ({
+    ...r,
+    status: score >= r.min_score ? "unlocked" : "locked"
+  }));
+
+  res.json({ score, transactions, history, reward, streak, weeklyAverage, rewardsList: rewardsWithStatus });
 });
 
 app.listen(5000, () => console.log('✅ Backend running on http://localhost:5000'));
