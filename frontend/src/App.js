@@ -6,7 +6,7 @@ function App() {
   const [transactions, setTransactions] = useState([]);
 
   useEffect(() => {
-    fetch('https://carbonkarma-backend.onrender.com/')
+    fetch('https://carbonkarma-backend.onrender.com/api/score')
       .then(res => res.json())
       .then(data => {
         setScore(data.score);
